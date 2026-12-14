@@ -1,6 +1,11 @@
 {
   "project": {
     "pz": {
+      "enr": {
+        "aud": {
+          "cap": 100
+        }
+      },
       "sig": {
         "launchCampaign": {
           "str": 50,

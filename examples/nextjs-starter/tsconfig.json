@@ -1,15 +1,17 @@
 {
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
+      "@/uniformlib/*": [
+        "./lib/uniform/*"
+      ],
       "@/*": [
         "./*"
       ],
-      "@/uniformlib/*": [
-        "./lib/uniform/*"
+      "*": [
+        "./*"
       ]
     },
-    "target": "es5",
+    "target": "ES2017",
     "lib": [
       "dom",
       "dom.iterable",
