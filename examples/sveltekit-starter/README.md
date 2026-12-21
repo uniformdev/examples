@@ -79,7 +79,7 @@ Content editors can visually compose pages in Uniform Canvas, while developers m
 
 1. **pnpm** - Use `pnpm` instead of `npm` for dependency install
 2. **NPM Token** - Access to private `@uniformdev/*` packages (provided by Uniform)
-3. **Node.js 22+**
+3. **Node.js 22.17+**
 4. **Uniform Project** - Admin access to create API keys
 
 ---
@@ -339,7 +339,7 @@ A step-by-step technical guide for integrating Uniform Canvas and Context SDKs i
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 22.17+
 - pnpm (recommended) or npm
 - A Uniform account with a project created
 - Environment variables:
