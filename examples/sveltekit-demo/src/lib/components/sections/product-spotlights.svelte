@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Product } from "#lib/data/products.js";
-  import { formatPrice } from "#lib/data/products.js";
+  import type { Product } from "#lib/data/products";
+  import { formatPrice } from "#lib/data/products";
 
   interface Props {
     eyebrow: string;

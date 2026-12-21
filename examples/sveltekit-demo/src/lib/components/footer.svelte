@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { categories } from "#lib/data/products.js";
+  import { categories } from "#lib/data/products";
 </script>
 
 <footer class="bg-foreground text-primary-foreground">

@@ -11,7 +11,7 @@
 <script lang="ts">
   import type { ComponentProps } from "@uniformdev/canvas-svelte";
   import type { LinkParamValue, AssetParamValue } from "@uniformdev/canvas";
-  import { linkHref, assetUrl, checkbox } from "#lib/uniform/paramHelpers.js";
+  import { linkHref, assetUrl, checkbox } from "#lib/uniform/paramHelpers";
 
   import HeroVideo from "#lib/components/hero/hero-video.svelte";
   import HeroAurora from "#lib/components/hero/hero-aurora.svelte";

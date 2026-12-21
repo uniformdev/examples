@@ -1,13 +1,13 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Button } from "#lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button";
   import { 
     categories, 
     products, 
     getCategoryBySlug, 
     getProductsByCategory,
     formatPrice 
-  } from "#lib/data/products.js";
+  } from "#lib/data/products";
 
   let categorySlug = $derived(page.params.category ?? '');
   let category = $derived(getCategoryBySlug(categorySlug));

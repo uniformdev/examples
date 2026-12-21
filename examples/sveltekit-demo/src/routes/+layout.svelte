@@ -20,7 +20,7 @@
   import { enableUniformInsights } from "@uniformdev/insights";
 
   import manifestJson from "#lib/uniform/contextManifest.json";
-  import { tealiumData } from "#lib/tealium-mock.js";
+  import { tealiumData } from "#lib/tealium-mock";
 
   let { children } = $props();
 
