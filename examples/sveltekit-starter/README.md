@@ -882,19 +882,23 @@ export const config = createVercelIsrConfig({
 });
 ```
 
-And update `svelte.config.js`:
+And pass the adapter to the `sveltekit()` plugin in `vite.config.ts` (SvelteKit 3 no longer uses `svelte.config.js`):
 
-```javascript
+```typescript
 import adapter from '@sveltejs/adapter-vercel';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
 
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-  kit: {
-    adapter: adapter(),
-  },
-};
-
-export default config;
+export default defineConfig({
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+      alias: {
+        '$lib': 'src/lib',
+      },
+    }),
+  ],
+});
 ```
 
 ---
@@ -929,8 +933,7 @@ your-project/
 ├── middleware.ts                          # Edge middleware (optional)
 ├── uniform.config.ts                      # CLI configuration
 ├── package.json
-├── svelte.config.js
-├── vite.config.ts
+├── vite.config.ts                         # SvelteKit config (adapter, alias)
 └── .env
 ```
 
