@@ -1,0 +1,40 @@
+composition:
+  _name: About Us
+  _id: 22198ae3-7b07-4b46-921e-6e029a7752ee
+  _slug: about-us
+  type: page
+  slots:
+    footer:
+      - _id: 048d1544-5657-454f-882d-2f548f4ce4a1
+        type: footer
+    header:
+      - _id: f8dd5ba9-4ff1-484f-8739-4f0ba9d95450
+        type: header
+    content:
+      - _id: c0faf343-f6fb-48b5-93ab-3d2012aa93ba
+        type: hero
+        parameters:
+          title:
+            type: text
+            locales:
+              en: About Us
+          description:
+            type: richText
+            locales:
+              en:
+                root:
+                  type: root
+                  version: 1
+                  children:
+                    - type: paragraph
+                      version: 1
+                      children:
+                        - text: What about us?
+                          type: text
+                          format: 0
+                          version: 1
+  _locales:
+    - en
+created: '2026-10-23T19:52:53.353356+00:00'
+modified: '2026-10-23T20:04:33.778643+00:00'
+pattern: false

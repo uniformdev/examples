@@ -1,0 +1,9 @@
+id: 13683946-6f54-47e3-8379-38453eb5cdfb
+name: About Us
+order: 500
+path: /:locale/about-us
+type: composition
+pathSegment: about-us
+data: {}
+compositionId: 22198ae3-7b07-4b46-921e-6e029a7752ee
+projectMapId: 8a35c419-5150-4f76-aa21-7e4976c9dfcb
