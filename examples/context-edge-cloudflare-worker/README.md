@@ -39,7 +39,7 @@ This is an example supporting [this tutorial](https://docs.uniform.app/context/r
     account_id = "abc"
     ```
 
-1. Update your .env file according to your Uniform project settings:
+1. Copy `.env.example` to `.env` and update it according to your Uniform project settings:
 
     ```bash
     UNIFORM_API_KEY=your-project-api-key

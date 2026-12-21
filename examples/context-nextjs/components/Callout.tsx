@@ -72,10 +72,7 @@ export const Callout = ({ title, description, image, id }: Variant) => (
       {id === CalloutVariant.Left ? (
         <div className="flex flex-wrap">
           <div className="w-5/6 sm:w-1/2 p-6">
-            <p
-              className="text-gray-600 mb-8"
-              dangerouslySetInnerHTML={{ __html: description }}
-            />
+            <p className="text-gray-600 mb-8">{description}</p>
           </div>
           <div className="w-full sm:w-1/2 p-6">
             <Image
@@ -104,10 +101,7 @@ export const Callout = ({ title, description, image, id }: Variant) => (
           </div>
           <div className="w-full sm:w-1/2 p-6 mt-6">
             <div className="align-middle">
-              <p
-                className="text-gray-600 mb-8"
-                dangerouslySetInnerHTML={{ __html: description }}
-              />
+              <p className="text-gray-600 mb-8">{description}</p>
             </div>
           </div>
         </div>

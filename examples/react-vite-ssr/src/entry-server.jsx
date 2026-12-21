@@ -8,6 +8,7 @@ export async function render({ composition }) {
       <App composition={composition} />
     </React.StrictMode>
   );
-  const dataScript = `<script>window._uniformPreloadedComposition = ${JSON.stringify(composition)};</script>`;
+  const data = JSON.stringify(composition).replace(/</g, "\\u003c");
+  const dataScript = `<script>window._uniformPreloadedComposition = ${data};</script>`;
   return { html, dataScript };
 }

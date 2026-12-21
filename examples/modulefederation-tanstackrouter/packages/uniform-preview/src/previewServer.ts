@@ -136,6 +136,12 @@ export function setupUniformServer(server: ViteDevServer, options: UniformServer
     }
 
     const redirectUrl = new URL(targetPath, url.origin);
+
+    if (redirectUrl.origin !== url.origin || redirectUrl.pathname.startsWith('//')) {
+      sendJson(res, 400, { message: 'The preview path must be a local path' });
+      return;
+    }
+
     const compositionId = url.searchParams.get('id');
 
     url.searchParams.forEach((value, key) => {

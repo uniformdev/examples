@@ -7,33 +7,28 @@
     "dev:next": "next dev",
     "build": "run-s context:manifest build:next",
     "build:next": "next build",
-    "context:manifest": "uniform context manifest download --output ./lib/uniform/context-manifest.json",
-    "export": "next export",
-    "ci:build": "next build && next export",
-    "lint": "next lint"
+    "context:manifest": "uniform context manifest download --output ./lib/uniform/context-manifest.json"
   },
   "dependencies": {
     "@n8tb1t/use-scroll-position": "^2.0.3",
-    "@uniformdev/context": "^19.191.0",
-    "@uniformdev/context-next": "^19.191.0",
-    "@uniformdev/context-react": "^19.191.0",
+    "@uniformdev/context": "20.89.1",
+    "@uniformdev/context-next": "20.89.1",
+    "@uniformdev/context-react": "20.89.1",
     "cookie": "^0.5.0",
-    "next": "^14.2.35",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "next": "^16.5.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
     "rfdc": "^1.4.1"
   },
   "devDependencies": {
     "@types/cookie": "^0.4.1",
-    "@types/node": "17.0.10",
-    "@types/react": "^18.0.14",
-    "@uniformdev/cli": "^19.191.0",
+    "@types/node": "^22",
+    "@types/react": "^19.2.3",
+    "@uniformdev/cli": "20.89.1",
     "autoprefixer": "^10.4.2",
-    "eslint": "8.7.0",
-    "eslint-config-next": "^12.1.6",
     "npm-run-all": "^4.1.5",
-    "postcss": "^8.4.5",
+    "postcss": "^8.5.8",
     "tailwindcss": "^3.2.4",
-    "typescript": "^4.9.3"
+    "typescript": "^5"
   }
 }

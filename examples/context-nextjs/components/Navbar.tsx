@@ -109,7 +109,7 @@ const ActionLink = ({
   onClick: (e: React.MouseEvent) => void;
   label: string;
   isScrolled: boolean;
-  icon: JSX.Element;
+  icon: React.ReactElement;
 }) => (
   <button
     onClick={onClick}
@@ -120,7 +120,7 @@ const ActionLink = ({
   >
     <div className="flex items-center">
       <div>{icon}</div>
-      <div className="ml-1" dangerouslySetInnerHTML={{ __html: label }}></div>
+      <div className="ml-1">{label}</div>
     </div>
   </button>
 );

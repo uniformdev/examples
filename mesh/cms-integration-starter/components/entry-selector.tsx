@@ -127,7 +127,8 @@ export const EntrySelector: React.FC<EntrySelectorProps> = ({
 // Helper function to highlight the query in the name
 const highlightQuery = (name: string, query: string): React.ReactNode => {
   if (!query) return name;
-  const parts = name.split(new RegExp(`(${query})`, "gi"));
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = name.split(new RegExp(`(${escapedQuery})`, "gi"));
   return (
     <>
       {parts.map((part, index) =>

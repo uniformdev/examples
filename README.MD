@@ -14,8 +14,6 @@ These starters don't have a lot of functionality, they are single page, single c
 - [Hello world starter for Angular](./examples/angular-starter) - essential 1 page, 1 component starter for Angular with full featured support for personalization and A/B testing as well as Uniform Canvas and CMS.
 - [Svelte / Sveltekit Starter](./examples/sveltekit-starter/) - a SvelteKit application integrated with Uniform's visual composition and personalization platform. This starter demonstrates how to build component-driven pages with visual editing capabilities and edge-side personalization.
 - [Nuxt hello world starter](./examples/nuxtjs-starter) - essential 1 page, 1 component starter, recommended baseline for new projects using Nuxt. The starter is available to be installed via `npx @uniformdev/cli@latest new`.
-- [Gatsby starter](./examples/gatsby5) - a simple marketing site showing the essentials of Uniform + Gatsby.js integration, including personalization and A/B testing!
-- [Create React App Starter (CSR)](./examples/react-starter-cra) - basic Create React App starter with Uniform SDK pre-configured using client-side rendering.
 - [iOS Swift example without personalization](./mobile/swift-ios-canvas-only/) - simple 1 page app with 3 slides carousel, with parameters mappings to Uniform composition
 
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ALLOWED_PAGE_TYPES } from '@/src/lib/auth/auth-settings';
 import { processCompositionUpdate } from '@/src/lib/auth/protected-routes-update';
+import { secretsMatch } from '@/src/lib/secrets';
 import { waitUntil } from '@vercel/functions';
 
 export const WEBHOOK_SECRET = process.env.UNIFORM_PREVIEW_SECRET;
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
       const secret = request.headers.get('uniform-secret') ?? '';
 
       try {
-        if (secret !== WEBHOOK_SECRET) {
+        if (!secretsMatch(secret, WEBHOOK_SECRET)) {
           throw new Error('Invalid webhook secret');
         }
         body = (await request.json()) as UniformWebhookBody;

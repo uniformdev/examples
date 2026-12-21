@@ -4,12 +4,10 @@ import {
   SearchEngine,
   buildContext,
 } from "@coveo/headless";
-import getConfig from "next/config";
 import { createContext } from "react";
 
-const {
-  publicRuntimeConfig: { applicationId, coveoApiKey },
-} = getConfig();
+const applicationId = process.env.COVEO_ORGANIZATION_ID!;
+const coveoApiKey = process.env.COVEO_API_KEY!;
 
 export const headlessEngine = buildSearchEngine({
   configuration: {

@@ -2,7 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ["res.cloudinary.com", "images.ctfassets.net"],
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "images.ctfassets.net" },
+    ],
     deviceSizes: [320, 420, 768, 1024, 1280],
   },
 };
