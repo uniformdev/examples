@@ -56,8 +56,8 @@ prerelease versions of the SDK.
 
 Uniform Insights is a Context plugin, so you must add it when the Context is made.
 
-1. Set `NEXT_PUBLIC_UNIFORM_INSIGHTS_API_KEY` and `NEXT_PUBLIC_UNIFORM_INSIGHTS_API_URL`
-   in `.env`. See `.env.example`.
+1. Set `NEXT_PUBLIC_UNIFORM_PROJECT_ID`, `NEXT_PUBLIC_UNIFORM_INSIGHTS_API_KEY` and
+   `NEXT_PUBLIC_UNIFORM_INSIGHTS_API_URL` in `.env`. See `.env.example`.
 1. Make `lib/uniform/InsightsClientContext.tsx`. It is the default client context
    component of the SDK, with the Insights plugin added:
 
@@ -75,13 +75,7 @@ Uniform Insights is a Context plugin, so you must add it when the Context is mad
 
     export const InsightsClientContext: ClientContextComponent = ({
       manifest,
-      disableDevTools,
-      defaultConsent,
-      experimentalQuirkSerialization,
-      cookieMaxBytes,
-      pruneUnknownTests,
-      pruneUnknownDimensions,
-      pruneZeroScores,
+      contextOptions,
     }) => {
       const router = useRouter();
 
@@ -97,7 +91,7 @@ Uniform Insights is a Context plugin, so you must add it when the Context is mad
           }),
         ];
 
-        if (!disableDevTools) {
+        if (!contextOptions.disableDevTools) {
           plugins.push(
             enableContextDevTools({
               onAfterMessageReceived: () => {
@@ -107,31 +101,31 @@ Uniform Insights is a Context plugin, so you must add it when the Context is mad
           );
         }
 
-        return createClientUniformContext({
-          manifest,
-          plugins,
-          defaultConsent,
-          experimental_quirksEnabled: experimentalQuirkSerialization,
-          cookieMaxBytes,
-          pruneUnknownTests,
-          pruneUnknownDimensions,
-          pruneZeroScores,
-        });
+        return createClientUniformContext({ manifest, plugins, contextOptions });
       });
 
       return null;
     };
     ```
 
-1. Give the component to `UniformComposition` in `app/uniform/[code]/page.tsx`
-   and to `UniformPlayground` in `app/playground/[code]/page.tsx`:
+1. Give the component to `UniformComposition` in `app/uniform/[code]/page.tsx`, but not in draft
+   mode, so that Insights does not count editor previews as visits:
 
     ```tsx
-    clientContextComponent={InsightsClientContext}
+    import { draftMode } from "next/headers";
+    import { InsightsClientContext } from "@/lib/uniform/InsightsClientContext";
+
+    // in UniformPage:
+    const { isEnabled: isDraft } = await draftMode();
+
+    // on <UniformComposition>:
+    clientContextComponent={isDraft ? undefined : InsightsClientContext}
     ```
 
+   Do not give it to `UniformPlayground`. The playground shows only editor previews.
+
 Insights attributes page hits and goals to the page composition. `UniformComposition`
-and `UniformPlayground` set it by default (`pageComposition`).
+sets it by default (`pageComposition`).
 
 ## Edge personalization (NESI)
 
@@ -143,8 +137,9 @@ and `UniformPlayground` set it by default (`pageComposition`).
   visitor's variants as it streams through. The first paint shows the right variant, with no flicker.
 - The middleware loads the published Context manifest at runtime and keeps it in the Vercel runtime
   cache. `app/api/preview/route.ts` passes `expireVercelRuntimeCacheTags` to the POST handler, so a
-  publish expires the cached manifest and page records. Point a Uniform webhook at `/api/preview`
-  for this.
+  publish expires the cached manifest and page records. For this, point a Uniform webhook at
+  `/api/preview?secret=<UNIFORM_PREVIEW_SECRET>`. If `UNIFORM_PREVIEW_SECRET` is set, the handler
+  answers 401 to a request without the matching `secret`.
 - Pages that the middleware learns have no placements are rewritten without processing.
   `generateStaticParams` prebuilds both edge mode values (`edgeMode: [true, false]`) for this.
 - The middleware signs its own fetch of the cached page with `UNIFORM_EDGE_SECRET` (`x-uniform-edge`
