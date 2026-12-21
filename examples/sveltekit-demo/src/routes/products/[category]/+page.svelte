@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { Button } from "$lib/components/ui/button";
   import { 
     categories, 
@@ -9,7 +9,7 @@
     formatPrice 
   } from "$lib/data/products";
 
-  let categorySlug = $derived($page.params.category);
+  let categorySlug = $derived(page.params.category ?? '');
   let category = $derived(getCategoryBySlug(categorySlug));
   let categoryProducts = $derived(getProductsByCategory(categorySlug));
   

@@ -6,7 +6,7 @@
     formatPrice 
   } from "$lib/data/products";
 
-  let { category, productId } = $props<{ category: string; productId: string }>();
+  let { category, productId }: { category: string; productId: string } = $props();
 
   const product = $derived(getProductById(productId));
   const currentCategory = $derived(getCategoryBySlug(category));

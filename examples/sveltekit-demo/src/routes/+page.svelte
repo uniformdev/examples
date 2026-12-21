@@ -8,7 +8,7 @@
   import Newsletter from "$lib/components/sections/newsletter.svelte";
 
   import { UniformComposition, UniformSlot } from "@uniformdev/canvas-svelte";
-  import { componentMap } from "$lib/uniform/componentMap.js";
+  import { componentMap } from "$lib/uniform/componentMap";
   const featuredSpotlightProduct =
     products[homeContent.productSpotlights.featuredProductIndex];
   const gridSpotlightProducts =

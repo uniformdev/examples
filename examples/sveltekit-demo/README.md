@@ -132,7 +132,7 @@ Or keep pages as standard SvelteKit routes and just use Context for personalizat
 
 1. **pnpm** - Use `pnpm` instead of `npm` for dependency install
 2. **NPM Token** - Access to private `@uniformdev/*` packages (provided by Uniform)
-3. **Node.js 22+**
+3. **Node.js 22.17+**
 4. **Uniform Project** - Admin access to create API keys
 
 ---

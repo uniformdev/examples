@@ -1,4 +1,4 @@
-# Svelte Starter for Uniform
+# SvelteKit 3 Starter for Uniform
 
 A SvelteKit application integrated with Uniform's visual composition and personalization platform. This starter demonstrates how to build component-driven pages with visual editing capabilities and edge-side personalization.
 
@@ -79,7 +79,7 @@ Content editors can visually compose pages in Uniform Canvas, while developers m
 
 1. **pnpm** - Use `pnpm` instead of `npm` for dependency install
 2. **NPM Token** - Access to private `@uniformdev/*` packages (provided by Uniform)
-3. **Node.js 22+**
+3. **Node.js 22.17+**
 4. **Uniform Project** - Admin access to create API keys
 
 ---
@@ -339,7 +339,7 @@ A step-by-step technical guide for integrating Uniform Canvas and Context SDKs i
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 22.17+
 - pnpm (recommended) or npm
 - A Uniform account with a project created
 - Environment variables:
@@ -882,19 +882,23 @@ export const config = createVercelIsrConfig({
 });
 ```
 
-And update `svelte.config.js`:
+And pass the adapter to the `sveltekit()` plugin in `vite.config.ts` (SvelteKit 3 no longer uses `svelte.config.js`):
 
-```javascript
+```typescript
 import adapter from '@sveltejs/adapter-vercel';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
 
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-  kit: {
-    adapter: adapter(),
-  },
-};
-
-export default config;
+export default defineConfig({
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+      alias: {
+        '$lib': 'src/lib',
+      },
+    }),
+  ],
+});
 ```
 
 ---
@@ -929,8 +933,7 @@ your-project/
 ├── middleware.ts                          # Edge middleware (optional)
 ├── uniform.config.ts                      # CLI configuration
 ├── package.json
-├── svelte.config.js
-├── vite.config.ts
+├── vite.config.ts                         # SvelteKit config (adapter, alias)
 └── .env
 ```
 
