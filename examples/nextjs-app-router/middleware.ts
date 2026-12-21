@@ -32,12 +32,8 @@ const isLocaleInPath = (path: string): boolean => {
 // IMPORTANT: keep this file as middleware.ts on the edge runtime. Do not rename it to proxy.ts:
 // there the SDK cannot read draft mode, so Uniform preview breaks on Vercel (vercel/next.js#82344).
 export const config = {
-  matcher: [
-    {
-      source: "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
-      // The middleware's own fetch of the cached page carries this header. Skip it.
-      missing: [{ type: "header", key: "x-uniform-edge-origin" }],
-    },
-  ],
+  // Do not exclude requests by the x-uniform-edge header here. The middleware signs its own fetch of
+  // the cached page with UNIFORM_EDGE_SECRET, and lets a request through only if its token verifies.
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)"],
   runtime: "experimental-edge",
 };

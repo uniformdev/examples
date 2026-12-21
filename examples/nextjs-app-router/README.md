@@ -12,6 +12,9 @@ See [this live url](https://nextjs-app-router-v2.vercel.app/) to experience pers
 
 1. Set your own Uniform env vars with developer permission API key in `.env`.
 
+1. Set `UNIFORM_EDGE_SECRET` in `.env` to a random value, for example the output of `openssl rand -hex 32`.
+   Without it, every page returns an error. On Vercel, set it as an environment variable of the project.
+
 1. Install dependencies:
     ```bash
     npm install
@@ -144,8 +147,11 @@ and `UniformPlayground` set it by default (`pageComposition`).
   for this.
 - Pages that the middleware learns have no placements are rewritten without processing.
   `generateStaticParams` prebuilds both edge mode values (`edgeMode: [true, false]`) for this.
-- The `missing` header rule in the matcher stops the middleware from running again on its own
-  fetch of the cached page (`x-uniform-edge-origin`).
+- The middleware signs its own fetch of the cached page with `UNIFORM_EDGE_SECRET` (`x-uniform-edge`
+  header). It lets a request through only if the token verifies, so do not exclude requests by this
+  header in the matcher.
+- Keep `@vercel/functions` at `~3.12.3`. Version 3.13.0 and later (checked up to 4.0.6) call
+  `process.getBuiltinModule` when they load, which the local Next.js edge runtime does not support.
 - Visibility rules run in the browser. NESI does not support them.
 - Outside Vercel (`next start` locally), the runtime cache falls back to memory.
 
