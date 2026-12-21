@@ -6,7 +6,7 @@ export var tsup: Options = {
     format: ['esm'],
     entry: ['src/main.ts'],
     splitting: false,
-    external: ['http-request', 'create-response', 'streams', 'cookies', 'encoding'],
+    external: ['http-request', 'create-response', 'streams', 'cookies', 'encoding', 'log', 'url-search-params', 'text-encode-transform'],
     noExternal: [/@uniformdev/],
     publicDir: './public',
     outExtension() {

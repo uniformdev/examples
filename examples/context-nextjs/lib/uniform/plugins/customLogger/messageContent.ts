@@ -24,6 +24,11 @@ export const messageContent: LogMessages = {
     ],
     131: () => ['storage', 'server to client transition data was discarded'],
     140: (decayMessage: any) => ['storage', `score decay was applied: ${decayMessage}`],
+    150: (keys) => ['storage', `pruned from stored visitor data: ${keys.join(', ')}`],
+    151: ({ dropped, bytes, maxBytes }) => [
+        'storage',
+        `transition cookie exceeded its ${maxBytes} byte budget; dropped ${dropped.join(', ')} to reach ${bytes} bytes`,
+    ],
 
     // SIGNAL EVAL
     200: () => ['signals', 'evaluating signals'],
@@ -37,12 +42,20 @@ export const messageContent: LogMessages = {
         'signals',
         `group result: ${result.result} [${result.changed ? 'CHANGED' : 'unchanged'}]`,
     ],
+    205: ({ id, message }) => [
+        'signals',
+        `signal '${id}' failed to evaluate and was skipped; it will not change scores for this update: ${message}`,
+    ],
 
     // PERSONALIZATION
     300: (placement: { name: string }) => ['personalization', `executing personalization '${placement.name}'`],
     301: ({ id, op }: { id: string; op?: string }) => ['personalization', `testing variation ${id} (${op === '|' ? 'OR' : 'AND'})`],
     302: ({ matched, description }: { matched: boolean; description: string }) => ['personalization', `${description} is ${matched}`],
     303: (selected: boolean) => ['personalization', selected ? 'selected variation' : 'did not select variation'],
+    304: ({ algorithm }) => [
+        'personalization',
+        `personalization selection algorithm '${algorithm}' not found. Hiding placement.`,
+    ],
 
     // TESTING
     400: (name: string) => ['testing', `executing A/B test '${name}'`],

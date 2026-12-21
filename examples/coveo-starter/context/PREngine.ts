@@ -3,13 +3,11 @@ import {
   buildProductRecommendationEngine,
   ProductRecommendationEngine,
 } from "@coveo/headless/product-recommendation";
-import getConfig from "next/config";
 import { getOrganizationEndpoints } from "@coveo/headless";
 import { createContext } from "react";
 
-const {
-  publicRuntimeConfig: { applicationId, coveoApiKey },
-} = getConfig();
+const applicationId = process.env.COVEO_ORGANIZATION_ID!;
+const coveoApiKey = process.env.COVEO_API_KEY!;
 
 const productRecommendationsEngine = buildProductRecommendationEngine({
   configuration: {

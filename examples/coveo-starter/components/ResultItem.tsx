@@ -7,7 +7,6 @@ import {
   Link,
   Typography,
 } from "@mui/material";
-import getConfig from "next/config";
 import { buildInteractiveResult, Result } from "@coveo/headless";
 import NoImg from "@/public/no-img.svg";
 import { buildFrequentlyViewedTogetherList } from "@coveo/headless/product-recommendation";
@@ -15,9 +14,7 @@ import { ProductRecommendationEngineContext } from "../context/PREngine";
 import { HeadlessEngineContext } from "../context/Engine";
 import { DEFAULT_NUMBER_OF_RECOMMENDATIONS } from "../constants";
 
-const {
-  publicRuntimeConfig: { coveoAnalyticsApiKey },
-} = getConfig();
+const coveoAnalyticsApiKey = process.env.COVEO_ANALYTICS_API_KEY!;
 
 interface ResultItemProps {
   item: Result;

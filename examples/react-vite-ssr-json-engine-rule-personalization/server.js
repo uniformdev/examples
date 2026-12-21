@@ -103,15 +103,15 @@ app.use("*", async (req, res) => {
     const rendered = await render({ composition });
 
     const html = template
-      .replace(`<!--app-head-->`, rendered.head ?? "")
-      .replace(`<!--app-html-->`, rendered.html ?? "")
-      .replace(`<!--app-data-->`, rendered.dataScript ?? "");
+      .replace(`<!--app-head-->`, () => rendered.head ?? "")
+      .replace(`<!--app-html-->`, () => rendered.html ?? "")
+      .replace(`<!--app-data-->`, () => rendered.dataScript ?? "");
 
     res.status(200).set({ "Content-Type": "text/html" }).send(html);
   } catch (e) {
     vite?.ssrFixStacktrace(e);
     console.log(e.stack);
-    res.status(500).end(e.stack);
+    res.status(500).end("Internal Server Error");
   }
 });
 

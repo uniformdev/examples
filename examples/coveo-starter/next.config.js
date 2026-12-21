@@ -1,16 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Next 16 Turbopack + Pages API can omit next-server runtimes from the
+  // preview lambda; force-include them so /api/preview stays runnable.
+  bundlePagesRouterDependencies: true,
+  serverExternalPackages: ["@coveo/headless"],
   reactStrictMode: true,
-  publicRuntimeConfig: {
-    projectId: process.env.UNIFORM_PROJECT_ID,
-    applicationId: process.env.COVEO_ORGANIZATION_ID,
-    coveoApiKey: process.env.COVEO_API_KEY,
-    coveoAnalyticsApiKey: process.env.COVEO_ANALYTICS_API_KEY,
-  },
-  serverRuntimeConfig: {
-    projectId: process.env.UNIFORM_PROJECT_ID,
-    apiKey: process.env.UNIFORM_API_KEY,
-    apiHost: process.env.UNIFORM_CLI_BASE_URL || 'https://uniform.app',
+  env: {
+    COVEO_ORGANIZATION_ID: process.env.COVEO_ORGANIZATION_ID,
+    COVEO_API_KEY: process.env.COVEO_API_KEY,
+    COVEO_ANALYTICS_API_KEY: process.env.COVEO_ANALYTICS_API_KEY,
   },
 };
 

@@ -20,16 +20,16 @@
     "worker:status": "node ./scripts/check-status.js"
   },
   "dependencies": {
-    "@uniformdev/context": "20.49.4",
-    "@uniformdev/context-edge-akamai": "20.49.4"
+    "@uniformdev/context": "20.89.1",
+    "@uniformdev/context-edge-akamai": "20.89.1"
   },
   "devDependencies": {
     "@types/akamai-edgeworkers": "1.0.10",
-    "@types/node": "^17.0.44",
-    "@uniformdev/cli": "20.49.4",
-    "dotenv": "^16.0.1",
-    "semver": "7.3.7",
-    "tsup": "^8.1.0",
-    "typescript": "^5.5.4"
+    "@types/node": "^22.20.8",
+    "@uniformdev/cli": "20.89.1",
+    "dotenv": "^16.6.1",
+    "semver": "^7.7.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
   }
 }

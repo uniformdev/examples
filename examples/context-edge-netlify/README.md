@@ -4,6 +4,8 @@ This is an example supporting [this tutorial](https://docs.uniform.app/context/r
 
 ## Getting Started
 
+1. Copy `.env.example` to `.env` and set your Uniform project ID and API key
+
 1. `npm install` or `yarn`
 
 1. Run the development server:
