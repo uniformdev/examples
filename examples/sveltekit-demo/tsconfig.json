@@ -1,10 +1,6 @@
 {
   "extends": "$app/tsconfig",
   "compilerOptions": {
-    "paths": {
-      "#lib": ["./src/lib/index.ts"],
-      "#lib/*": ["./src/lib/*"]
-    },
     "rewriteRelativeImportExtensions": true,
     "allowJs": true,
     "checkJs": true,

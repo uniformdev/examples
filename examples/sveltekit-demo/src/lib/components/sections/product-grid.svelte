@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Product } from "#lib/data/products";
-  import { formatPrice } from "#lib/data/products";
+  import type { Product } from "$lib/data/products";
+  import { formatPrice } from "$lib/data/products";
 
   interface Props {
     headline: string;

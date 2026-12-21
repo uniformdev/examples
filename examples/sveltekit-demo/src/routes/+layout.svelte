@@ -2,8 +2,8 @@
   import "../app.css";
   import { page } from "$app/state";
   import { onMount } from "svelte";
-  import Header from "#lib/components/header.svelte";
-  import Footer from "#lib/components/footer.svelte";
+  import Header from "$lib/components/header.svelte";
+  import Footer from "$lib/components/footer.svelte";
   import { dev } from "$app/env";
   import {
     PUBLIC_UNIFORM_INSIGHTS_API_KEY,
@@ -19,8 +19,8 @@
   import type { ManifestV2 } from "@uniformdev/context";
   import { enableUniformInsights } from "@uniformdev/insights";
 
-  import manifestJson from "#lib/uniform/contextManifest.json";
-  import { tealiumData } from "#lib/tealium-mock";
+  import manifestJson from "$lib/uniform/contextManifest.json";
+  import { tealiumData } from "$lib/tealium-mock";
 
   let { children } = $props();
 

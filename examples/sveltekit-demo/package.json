@@ -3,10 +3,6 @@
 	"private": true,
 	"version": "1.0.0",
 	"type": "module",
-	"imports": {
-		"#lib": "./src/lib/index.js",
-		"#lib/*": "./src/lib/*"
-	},
 	"scripts": {
 		"app:dev": "vite dev",
 		"dev": "npm run pull:manifest && npm run app:dev",

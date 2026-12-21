@@ -1,5 +1,5 @@
 import type { ComponentMap } from '@uniformdev/canvas-svelte';
-import { Page, Hero } from '#lib/components/uniform';
+import { Page, Hero } from '$lib/components/uniform';
 
 /**
  * Maps Uniform component types to Svelte components.

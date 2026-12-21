@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Category } from "#lib/data/products";
+  import type { Category } from "$lib/data/products";
 
   interface Props {
     headline: string;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { categories } from "#lib/data/products";
+  import { categories } from "$lib/data/products";
 
   interface Props {
     darkHero?: boolean;

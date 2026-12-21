@@ -4,7 +4,7 @@
     getProductsByCategory, 
     getCategoryBySlug,
     formatPrice 
-  } from "#lib/data/products";
+  } from "$lib/data/products";
 
   let { category, productId }: { category: string; productId: string } = $props();
 
