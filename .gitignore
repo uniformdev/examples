@@ -12,3 +12,4 @@ transpiled
 .env
 .next
 examples/nextjs-app-router/next-env.d.ts
+examples/nextjs-starter/next-env.d.ts
