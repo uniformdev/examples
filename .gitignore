@@ -11,3 +11,4 @@ transpiled
 .netlify
 .env
 .next
+examples/nextjs-app-router/next-env.d.ts
