@@ -1,16 +1,22 @@
+import { draftMode } from 'next/headers';
 import { NextRequest } from 'next/server';
 import { auth } from '../auth';
 import { DisplayUser } from './auth-helpers';
 import { isProtectedPathAllowedForUser } from './protected-routes';
+
+function hasValidPreviewSecret(req: NextRequest) {
+  const expected = process.env.UNIFORM_PREVIEW_SECRET;
+  return !!expected && req.nextUrl.searchParams.get('secret') === expected;
+}
 
 /**
  * Resolve the display user from a request
  */
 export async function getDisplayUserFromRequest(req: NextRequest): Promise<DisplayUser | undefined> {
   // Check if this is a preview/canvas editing request - skip auth for these
-  const hasPreviewSecret = req.nextUrl.searchParams.get('secret') === process.env.UNIFORM_PREVIEW_SECRET;
-  const hasDraftCookie = req.cookies.get('__prerender_bypass');
-  const isPreviewSecure = hasPreviewSecret || hasDraftCookie;
+  const hasPreviewSecret = hasValidPreviewSecret(req);
+  const { isEnabled: isDraftMode } = await draftMode();
+  const isPreviewSecure = hasPreviewSecret || isDraftMode;
   const isPreviewAuthenticated = isPreviewSecure && req.nextUrl.searchParams.get('is_authenticated_editing_mode') === 'true';
   const isPreviewMode = isPreviewSecure && req.nextUrl.searchParams.get('is_incontext_editing_mode') === 'true';
 
@@ -81,11 +87,10 @@ export async function checkProtectedRouteAccess(req: NextRequest, user: DisplayU
    * - This ensures smooth editing experience without security compromise
    */
   const isCanvasEditing = searchParams.get('is_incontext_editing_mode') === 'true';
-  const hasPreviewSecret = searchParams.get('secret') === process.env.UNIFORM_PREVIEW_SECRET;
+  const hasPreviewSecret = hasValidPreviewSecret(req);
 
-  // Check for Next.js draft mode cookie (set by /api/preview)
-  const draftModeCookie = req.cookies.get('__prerender_bypass');
-  const hasDraftMode = !!draftModeCookie;
+  // Check for Next.js draft mode (set by /api/preview)
+  const { isEnabled: hasDraftMode } = await draftMode();
 
   // Allow access if:
   // 1. Draft mode is enabled (most secure - set by preview API)

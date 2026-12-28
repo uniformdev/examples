@@ -5,6 +5,7 @@ This template provides a minimal setup to get React working in Vite with HMR and
 ## Getting started
 
 1. `npm install`
+1. Copy `.env.example` to `.env`.
 1. Setup your own project ID and API key values in `.env` with the API key that has Developer role.
 1. `npm run uniform:push` to push content.
 1. `npm run dev` and open http://localhost:3000

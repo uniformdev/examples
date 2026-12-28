@@ -13,7 +13,7 @@ Recommended as a good starting point for green field projects or learning.
 
 ## Deploying to your own project
 
-1. Setup your own project ID and API key values in `.env` with the API key that has Developer role.
+1. Copy `.env.example` to `.env` and set your own project ID and API key, using an API key that has the Developer role.
 2. `npm run uniform:push` to push content.
 3. `npm run dev` and open localhost:3000
 

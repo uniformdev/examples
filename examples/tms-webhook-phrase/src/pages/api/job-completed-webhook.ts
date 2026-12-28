@@ -3,6 +3,8 @@ import { PhraseTmsClient, PhraseWebhookPayload } from '@uniformdev/tms-phrase';
 import { mergeTranslationToUniform, TranslationPayload } from '@uniformdev/tms-sdk';
 import { NextApiRequest, NextApiResponse } from 'next';
 
+import { secretsMatch } from '../../lib/secretsMatch';
+
 const phraseClient = new PhraseTmsClient({
   apiHost: process.env.PHRASE_API_HOST || assert('missing PHRASE_API_HOST'),
   userName: process.env.PHRASE_USER_NAME || assert('missing PHRASE_USER_NAME'),
@@ -20,7 +22,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   const token = req.headers['x-memsource-token'];
 
-  if (token !== process.env.PHRASE_WEBHOOK_SECRET_TOKEN) {
+  if (typeof token !== 'string' || !secretsMatch(token, process.env.PHRASE_WEBHOOK_SECRET_TOKEN)) {
     // eslint-disable-next-line no-console
     console.log('Secret token is invalid');
     res.status(403).json({ message: 'Secret token is invalid' });

@@ -3,6 +3,8 @@
 
 ## Setup
 
+Copy `.env.example` to `.env` and set your Uniform project ID and API key.
+
 Make sure to install the dependencies:
 
 ```bash

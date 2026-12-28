@@ -5,16 +5,15 @@
   "scripts": {
     "dev": "next dev --turbopack -p 9000",
     "build": "next build",
-    "start": "next start -p 9000",
-    "lint": "next lint"
+    "start": "next start -p 9000"
   },
   "dependencies": {
-    "@uniformdev/canvas": "20.75.0",
-    "@uniformdev/design-system": "20.75.0",
-    "@uniformdev/mesh-edgehancer-sdk": "20.75.0",
-    "@uniformdev/mesh-sdk": "20.75.0",
-    "@uniformdev/mesh-sdk-react": "20.75.0",
-    "next": "^15.5.9",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/design-system": "20.89.1",
+    "@uniformdev/mesh-edgehancer-sdk": "20.89.1",
+    "@uniformdev/mesh-sdk": "20.89.1",
+    "@uniformdev/mesh-sdk-react": "20.89.1",
+    "next": "^16.5.3",
     "react": "^19",
     "react-dom": "^19"
   },

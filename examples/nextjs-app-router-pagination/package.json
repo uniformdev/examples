@@ -11,11 +11,11 @@
     "uniform:manifest": "uniform context manifest publish"
   },
   "dependencies": {
-    "@uniformdev/context": "20.64.0",
-    "@uniformdev/insights": "20.64.0",
-    "@uniformdev/next-app-router": "20.64.0",
-    "@uniformdev/next-app-router-client": "20.64.0",
-    "next": "16.2.6",
+    "@uniformdev/context": "20.89.1",
+    "@uniformdev/insights": "20.89.1",
+    "@uniformdev/next-app-router": "20.89.1",
+    "@uniformdev/next-app-router-client": "20.89.1",
+    "next": "16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -24,7 +24,7 @@
     "@types/node": "25.9.1",
     "@types/react": "19.2.15",
     "@types/react-dom": "19.2.3",
-    "@uniformdev/cli": "20.64.0",
+    "@uniformdev/cli": "20.89.1",
     "tailwindcss": "4.3.0",
     "typescript": "6.0.3"
   }

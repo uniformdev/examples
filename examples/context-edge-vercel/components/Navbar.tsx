@@ -120,7 +120,7 @@ const ActionLink = ({
   >
     <div className="flex items-center">
       <div>{icon}</div>
-      <div className="ml-1" dangerouslySetInnerHTML={{ __html: label }}></div>
+      <div className="ml-1">{label}</div>
     </div>
   </button>
 );

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.oneleet.com/code-security/oneleetignore.schema.json",
+  "version": 1,
+  "ignores": [
+    {
+      "ruleIds": ["generic-api-key"],
+      "pathPatterns": [
+        "/examples/*/uniform-data/dataType/*.yaml",
+        "/examples/nuxtjs-starter/content/dataType/*.yaml"
+      ],
+      "reason": "purgeKey values in sample content. They are not credentials."
+    },
+    {
+      "ruleIds": ["javascript.node.http.ssrf"],
+      "pathPatterns": [
+        "/examples/context-edge-cloudflare-worker/src/index.ts",
+        "/examples/sveltekit-demo/middleware.ts",
+        "/examples/sveltekit-starter/middleware.ts"
+      ],
+      "reason": "Edge middleware that proxies to its own configured origin."
+    }
+  ]
+}

@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 9000",
-    "build": "next build",
+    "dev": "next dev --webpack -p 9000",
+    "build": "next build --webpack",
     "start": "next start -p 9000",
-    "lint": "next lint",
     "register-to-team": "uniform integration definition register ./mesh-manifest.json",
     "unregister-from-team": "uniform integration definition remove integration-hello-world",
     "install-to-project": "uniform integration install integration-hello-world",
@@ -33,28 +32,24 @@
   },
   "dependencies": {
     "@tanstack/react-query": "5.91.3",
-    "@uniformdev/assets": "20.70.0",
-    "@uniformdev/canvas": "20.70.0",
-    "@uniformdev/cli": "20.70.0",
-    "@uniformdev/design-system": "20.70.0",
-    "@uniformdev/mesh-edgehancer-sdk": "20.70.0",
-    "@uniformdev/mesh-sdk-react": "20.70.0",
-    "next": "15.1.11",
+    "@uniformdev/assets": "20.89.1",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/cli": "20.89.1",
+    "@uniformdev/design-system": "20.89.1",
+    "@uniformdev/mesh-edgehancer-sdk": "20.89.1",
+    "@uniformdev/mesh-sdk-react": "20.89.1",
+    "next": "16.5.3",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "uuid": "9.0.1",
-    "zod": "4.3.6"
+    "uuid": "^14.0.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "24.3.1",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
-    "@types/uuid": "9.0.4",
-    "eslint": "9.35.0",
-    "eslint-config-next": "16.0.10",
     "npm-run-all2": "8.0.4",
     "typescript": "5.9.2",
-    "vitest": "3.2.4",
-    "vitest-environment-miniflare": "^2.14.4"
+    "vitest": "^5.1.2"
   }
 }

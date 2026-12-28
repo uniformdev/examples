@@ -21,8 +21,6 @@
     "examples/docs/getting-started/**",
     "examples/docs/intro-to-canvas/**",
     "examples/docs/intro-to-context/**",
-    "examples/gatsby/**",
-    "examples/gatsby5/**",
     "examples/mesh-integration/**",
     "examples/netlify-edge-functions-nextjs-starter/**",
     "examples/nextjs-starter-sitecore/**",

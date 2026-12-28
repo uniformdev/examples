@@ -33,10 +33,7 @@ export const SectionBlock = ({ title, description }: TestVariant) => {
         <h1 className="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
           {title}
         </h1>
-        <p
-          className="text-gray-600 mb-8"
-          dangerouslySetInnerHTML={{ __html: description }}
-        />
+        <p className="text-gray-600 mb-8">{description}</p>
       </div>
     </section>
   );

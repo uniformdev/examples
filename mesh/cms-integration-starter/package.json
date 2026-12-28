@@ -2,11 +2,10 @@
   "name": "@uniformdev/cms-mesh-integration-starter",
   "version": "0.0.1",
   "scripts": {
-    "dev": "next dev --port 4063",
-    "build": "next build",
+    "dev": "next dev --webpack --port 4063",
+    "build": "next build --webpack",
     "export": "next export",
     "start": "next start --port 4063",
-    "lint": "next lint",
     "predeploy": "echo 'next export is part of the build script'",
     "test": "jest --passWithNoTests",
     "deploy": "echo 'empty deploy script'",
@@ -14,15 +13,15 @@
     "edgehancer:build": "tsup --config edgehancer/tsup.config.ts"
   },
   "dependencies": {
-    "@uniformdev/canvas": "20.6.1",
-    "@uniformdev/design-system": "20.6.1",
-    "@uniformdev/mesh-sdk-react": "20.6.1",
-    "@uniformdev/mesh-edgehancer-sdk": "20.6.1",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/design-system": "20.89.1",
+    "@uniformdev/mesh-sdk-react": "20.89.1",
+    "@uniformdev/mesh-edgehancer-sdk": "20.89.1",
     "lodash": "^4.17.21",
-    "next": "15.1.11",
+    "next": "16.5.3",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-use": "17.5.0",
+    "react-use": "17.6.1",
     "tsup": "^8.3.5"
   },
   "devDependencies": {

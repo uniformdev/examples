@@ -20,26 +20,26 @@
     "automation:delete": "uniform automation delete ./automations"
   },
   "dependencies": {
-    "@uniformdev/automations-sdk": "20.74.7",
-    "@uniformdev/canvas": "20.74.7",
-    "@uniformdev/canvas-next": "20.74.7",
-    "@uniformdev/canvas-react": "20.74.7",
-    "@uniformdev/context": "20.74.7",
-    "@uniformdev/context-next": "20.74.7",
-    "@uniformdev/context-react": "20.74.7",
-    "@uniformdev/project-map": "20.74.7",
-    "@uniformdev/webhooks": "20.74.7",
-    "next": "16.2.6",
+    "@uniformdev/automations-sdk": "20.89.1",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/canvas-next": "20.89.1",
+    "@uniformdev/canvas-react": "20.89.1",
+    "@uniformdev/context": "20.89.1",
+    "@uniformdev/context-next": "20.89.1",
+    "@uniformdev/context-react": "20.89.1",
+    "@uniformdev/project-map": "20.89.1",
+    "@uniformdev/webhooks": "20.89.1",
+    "next": "16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/node": "^20.9.0",
+    "@types/node": "^22",
     "@types/react": "^19.2.3",
     "@types/react-dom": "^19.2.3",
-    "@uniformdev/cli": "20.74.7",
+    "@uniformdev/cli": "20.89.1",
     "typescript": "^5",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }

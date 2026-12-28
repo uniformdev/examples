@@ -6,6 +6,7 @@ import {
   PreRequestEdgehancerDataResourceContext,
   RequestEdgehancerContext,
 } from '@uniformdev/mesh-edgehancer-sdk';
+import { vi } from 'vitest';
 
 /** Mocks out a pre-request hook input context */
 export function setupTestPreRequestHookContext(
@@ -58,13 +59,27 @@ export function setupTestDataResourceDefinition(partial?: Partial<MergedDataType
 
 /** Sets up a fetch interceptor on a specific origin and path to return a provided JSON response */
 export function setupFetchInterceptor(origin: string, path: string, responseJson: unknown) {
-  // custom edgehancers run on Cloudflare so we can use miniflare's vitest mocking toolkit
-  // see https://miniflare.dev/testing
-  const fetchMock = getMiniflareFetchMock();
+  // Replaces the global `fetch` so only the expected origin and path resolve; any other request throws.
+  const expected = new URL(origin + path);
+  const sortedQuery = (u: URL) => [...u.searchParams.entries()].sort().toString();
 
-  // prevent actual network requests
-  fetchMock.disableNetConnect();
-
-  // mock the response from the provided URL
-  fetchMock.get(origin).intercept({ path }).reply(200, JSON.stringify(responseJson));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(
+        typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url
+      );
+      const matches =
+        url.origin === expected.origin &&
+        url.pathname === expected.pathname &&
+        sortedQuery(url) === sortedQuery(expected);
+      if (!matches) {
+        throw new Error(`net connect disabled — unexpected fetch to ${url.href}`);
+      }
+      return new Response(JSON.stringify(responseJson), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    })
+  );
 }

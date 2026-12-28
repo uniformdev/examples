@@ -6,23 +6,22 @@
     "dev": "npm run validate:env && next dev -p 3002",
     "build": "next build",
     "start": "npm run validate:env && next start",
-    "lint": "next lint",
     "validate:env": "node ./scripts/validateEnv.js"
   },
   "dependencies": {
-    "@uniformdev/canvas": "20.75.0",
-    "@uniformdev/tms-sdk": "20.75.0",
-    "@uniformdev/webhooks": "20.75.0",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/tms-sdk": "20.89.1",
+    "@uniformdev/webhooks": "20.89.1",
     "micro": "^10.0.1",
-    "next": "14.2.35",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^16.5.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
     "svix": "^1.24.0"
   },
   "devDependencies": {
     "@types/node": "^20.16.10",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
     "dotenv": "16.3.1",
     "typescript": "^5"
   }

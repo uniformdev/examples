@@ -10,20 +10,19 @@
     "validate:env": "node ./scripts/validateEnvironmentVariables.js"
   },
   "dependencies": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "next": "14.2.35",
-    "@uniformdev/canvas": "20.75.0",
-    "@uniformdev/tms-sdk": "20.75.0",
-    "@uniformdev/webhooks": "20.75.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "next": "^16.5.3",
+    "@uniformdev/canvas": "20.89.1",
+    "@uniformdev/tms-sdk": "20.89.1",
+    "@uniformdev/webhooks": "20.89.1",
     "smartling-api-sdk-nodejs": "2.11.0",
     "svix": "^1.24.0",
-    "uuid": "9.0.1"
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "@types/react": "18.2.55",
-    "@types/react-dom": "18.2.19",
-    "@types/uuid": "9.0.4",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
     "dotenv": "16.3.1",
     "typescript": "^5"
   }

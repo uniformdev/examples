@@ -34,13 +34,13 @@
   "devDependencies": {
     "@sveltejs/adapter-auto": "8.0.0",
     "@sveltejs/adapter-vercel": "7.0.3",
-    "@sveltejs/kit": "3.1.0",
+    "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
     "@types/node": "^25.3.0",
     "@uniformdev/cli": "20.89.0",
     "svelte": "5.57.3",
     "svelte-check": "4.7.7",
     "typescript": "6.0.3",
-    "vite": "8.3.5"
+    "vite": "8.4.5"
   }
 }

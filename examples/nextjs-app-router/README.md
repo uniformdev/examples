@@ -10,7 +10,7 @@ See [this live url](https://nextjs-app-router-v2.vercel.app/) to experience pers
 
 1. Prepare an empty Uniform project.
 
-1. Set your own Uniform env vars with developer permission API key in `.env`.
+1. Copy `.env.example` to `.env` and set your own Uniform env vars, using an API key with developer permission.
 
 1. Install dependencies:
     ```bash

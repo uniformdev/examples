@@ -11,6 +11,7 @@ const workflowTranslatedStageId = process.env.WORKFLOW_TRANSLATED_STAGE_ID
   ? process.env.WORKFLOW_TRANSLATED_STAGE_ID
   : undefined;
 
+// Authenticating the caller is left as an exercise for the reader. Add it before deploying this handler.
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const payload = req.body as TranslationRequestPayload;
   const translationPayload = payload.translationPayload;

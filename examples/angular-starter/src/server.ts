@@ -19,6 +19,7 @@ import { join } from 'node:path';
 
 import type { UniformRequestContext } from './uniform/manifest-source';
 import { getUniformManifest, refreshUniformManifest } from './uniform/manifest.server';
+import { secretsMatch } from './uniform/secrets.server';
 
 // Load Uniform credentials (UNIFORM_PROJECT_ID / UNIFORM_API_KEY / UNIFORM_PREVIEW_SECRET)
 // from .env. Existing environment variables take precedence.
@@ -65,7 +66,7 @@ app.get('/api/preview', (req, res) => {
   const secret = process.env['UNIFORM_PREVIEW_SECRET'];
   const providedSecret = first(req.query[SECRET_QUERY_STRING_PARAM]);
 
-  if (secret && providedSecret !== secret) {
+  if (secret && !secretsMatch(providedSecret, secret)) {
     res.status(401).json({ message: 'Invalid preview secret' });
     return;
   }
@@ -81,7 +82,12 @@ app.get('/api/preview', (req, res) => {
   // Disallow open redirects: the target must be a local, same-origin path.
   const redirectUrl = targetPath ? new URL(targetPath, 'http://localhost') : undefined;
 
-  if (!targetPath || !redirectUrl || redirectUrl.origin !== 'http://localhost') {
+  if (
+    !targetPath ||
+    !redirectUrl ||
+    redirectUrl.origin !== 'http://localhost' ||
+    redirectUrl.pathname.startsWith('//')
+  ) {
     res.status(400).json({ message: 'Could not resolve the full path of the preview page' });
     return;
   }
@@ -143,7 +149,7 @@ app.get('/api/uniform-route', async (req, res) => {
   const previewParam = first(req.query['preview']);
   const isPreview = previewParam
     ? secret
-      ? previewParam === secret
+      ? secretsMatch(previewParam, secret)
       : previewParam === 'true'
     : false;
 
@@ -182,8 +188,8 @@ function isManifestRefreshAuthorized(req: express.Request): boolean {
   }
 
   return (
-    first(req.query[SECRET_QUERY_STRING_PARAM]) === secret ||
-    req.headers['x-uniform-secret'] === secret
+    secretsMatch(first(req.query[SECRET_QUERY_STRING_PARAM]), secret) ||
+    secretsMatch(first(req.headers['x-uniform-secret']), secret)
   );
 }
 

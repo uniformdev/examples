@@ -22,6 +22,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { ProjectMapClient } from '@uniformdev/project-map';
 import { RouteClient, flattenValues, CANVAS_PUBLISHED_STATE } from '@uniformdev/canvas';
+import { secretsMatch } from '@/lib/secretsMatch';
 
 /** When false, no PUT/DELETE to Coveo; only build docs and optional debug store. */
 const ENABLE_COVEO_PUSH = process.env.COVEO_INDEX_REBUILD_ENABLE_PUSH === 'true';
@@ -48,7 +49,7 @@ export async function GET(request: NextRequest) {
   const secret = searchParams.get('secret');
   const expectedSecret = process.env.UNIFORM_PREVIEW_SECRET;
 
-  if (!secret || !expectedSecret || secret !== expectedSecret) {
+  if (!secretsMatch(secret, expectedSecret)) {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 403 });
   }
 

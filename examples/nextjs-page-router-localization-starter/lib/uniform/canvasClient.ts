@@ -1,10 +1,5 @@
 import { CANVAS_DRAFT_STATE, CANVAS_PUBLISHED_STATE } from "@uniformdev/canvas";
 import { ProjectMapClient } from "@uniformdev/project-map";
-import getConfig from "next/config";
-
-const {
-  serverRuntimeConfig: { apiKey, apiHost, projectId },
-} = getConfig();
 
 export const getState = (preview: boolean | undefined) =>
   process.env.NODE_ENV === "development" || preview
@@ -12,9 +7,9 @@ export const getState = (preview: boolean | undefined) =>
     : CANVAS_PUBLISHED_STATE;
 
 export const projectMapClient = new ProjectMapClient({
-  apiKey,
-  apiHost,
-  projectId,
+  apiKey: process.env.UNIFORM_API_KEY,
+  apiHost: process.env.UNIFORM_CLI_BASE_URL || "https://uniform.app",
+  projectId: process.env.UNIFORM_PROJECT_ID,
   bypassCache: true,
 });
 
