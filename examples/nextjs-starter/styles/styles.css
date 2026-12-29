@@ -156,3 +156,53 @@ red: #f4220b
   color: #fff;
   text-decoration: none;
 }
+
+.article {
+  width: 100%;
+  max-width: 44rem;
+  padding: 1rem 2rem 3rem;
+  line-height: 1.6;
+  font-size: 1.125rem;
+}
+
+.article-title {
+  margin: 0 0 1rem;
+  color: #2b6ca8;
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+
+.article-summary {
+  margin: 0 0 2rem;
+  font-size: 1.375rem;
+}
+
+.article-meta {
+  display: flex;
+  gap: 1rem;
+  min-height: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+
+.article-category {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.article-missing {
+  margin: 0 0 2rem;
+  padding: 1rem;
+  border: 1px solid #b3541e;
+  color: #8a3c10;
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-list li {
+  padding: 1rem 0;
+  border-top: 1px solid #cfdfe8;
+}

@@ -1,0 +1,9 @@
+id: 932b6d76-aba3-4f26-ac6b-22fcfe35c8d5
+name: News
+order: 600
+path: /news
+type: composition
+pathSegment: news
+data: {}
+compositionId: bc28e07e-15d2-4b02-af3c-fc8f2ca80465
+projectMapId: 8a35c419-5150-4f76-aa21-7e4976c9dfcb

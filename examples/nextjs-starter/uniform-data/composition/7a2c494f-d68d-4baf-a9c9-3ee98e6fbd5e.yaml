@@ -1,0 +1,29 @@
+composition:
+  _name: Winter opening hours
+  _id: 7a2c494f-d68d-4baf-a9c9-3ee98e6fbd5e
+  _slug: winter-opening-hours
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: fc83fbd1-d5e2-45d5-a1c3-33405cd05837
+created: '2026-12-28T23:33:48.276452+00:00'
+modified: '2026-12-28T23:34:19.430102+00:00'
+pattern: false

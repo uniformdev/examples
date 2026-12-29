@@ -1,0 +1,29 @@
+composition:
+  _name: The glasshouse opens again in March
+  _id: 93002647-fe2b-4622-a11e-7a39185cb796
+  _slug: glasshouse-opens-in-march
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: 88cdee74-dc82-41cf-a339-5a155c740267
+created: '2026-12-28T23:33:48.340284+00:00'
+modified: '2026-12-28T23:34:21.006159+00:00'
+pattern: false

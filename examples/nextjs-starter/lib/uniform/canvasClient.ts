@@ -6,7 +6,21 @@ const getState = (preview: boolean | undefined) =>
     ? CANVAS_DRAFT_STATE
     : CANVAS_PUBLISHED_STATE;
 
-export async function getCompositionsForNavigation(preview: boolean) {
+/** Returns links to the first-level pages of the project map. */
+export function getCompositionsForNavigation(preview: boolean) {
+  return getCompositionLinks(preview, { depth: 1 });
+}
+
+/** Returns links to the news articles below /news in the project map. */
+export async function getNewsLinks(preview: boolean) {
+  const links = await getCompositionLinks(preview, { path: "/news", depth: 1 });
+  return links.filter((link) => link.url !== "/news");
+}
+
+async function getCompositionLinks(
+  preview: boolean,
+  nodeQuery: { path?: string; depth: number }
+) {
   if (!process.env.UNIFORM_API_KEY) {
     throw "Uniform API key is not provided. Check your environment variables.";
   }
@@ -21,8 +35,7 @@ export async function getCompositionsForNavigation(preview: boolean) {
 
   const response = await projectMapClient.getNodes({
     state: getState(preview),
-    // getting the first level nodes of composition type from project map
-    depth: 1,
+    ...nodeQuery,
   });
   return response.nodes
     .filter(

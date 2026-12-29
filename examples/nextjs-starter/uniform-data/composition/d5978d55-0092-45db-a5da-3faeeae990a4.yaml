@@ -1,0 +1,29 @@
+composition:
+  _name: The orchid show returns for its tenth year
+  _id: d5978d55-0092-45db-a5da-3faeeae990a4
+  _slug: orchid-show-returns
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: 8cdbf804-bf6a-482d-a2f3-2d9231f9ba2c
+created: '2026-12-28T23:33:47.236864+00:00'
+modified: '2026-12-28T23:34:19.280732+00:00'
+pattern: false

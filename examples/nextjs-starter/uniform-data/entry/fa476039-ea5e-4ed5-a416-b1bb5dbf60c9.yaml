@@ -1,0 +1,46 @@
+created: '2026-12-28T23:33:41.724325+00:00'
+modified: '2026-12-28T23:34:16.858112+00:00'
+pattern: false
+entry:
+  _id: fa476039-ea5e-4ed5-a416-b1bb5dbf60c9
+  _name: A rare lily flowers for the first time here
+  _slug: rare-lily-flowers
+  type: newsArticle
+  fields:
+    body:
+      type: richText
+      value:
+        root:
+          type: root
+          format: ''
+          indent: 0
+          version: 1
+          children:
+            - type: paragraph
+              format: ''
+              indent: 0
+              version: 1
+              children:
+                - mode: normal
+                  text: >-
+                    The flower opens for two nights only. The lily house stays
+                    open until 20:00 on both days.
+                  type: text
+                  style: ''
+                  detail: 0
+                  format: 0
+                  version: 1
+              direction: ltr
+          direction: ltr
+    title:
+      type: text
+      value: A rare lily flowers for the first time here
+    summary:
+      type: text
+      value: The plant took nine years to produce its first flower.
+    category:
+      type: select
+      value: plants
+    publishDate:
+      type: date
+      value: '2026-12-27'

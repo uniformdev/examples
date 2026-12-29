@@ -1,0 +1,46 @@
+created: '2026-12-28T23:33:43.501934+00:00'
+modified: '2026-12-28T23:34:16.67072+00:00'
+pattern: false
+entry:
+  _id: 12fdb80e-0372-43ec-a058-5b654c703609
+  _name: The cafe has a new spring menu
+  _slug: cafe-spring-menu
+  type: newsArticle
+  fields:
+    body:
+      type: richText
+      value:
+        root:
+          type: root
+          format: ''
+          indent: 0
+          version: 1
+          children:
+            - type: paragraph
+              format: ''
+              indent: 0
+              version: 1
+              children:
+                - mode: normal
+                  text: >-
+                    The menu changes every two weeks, with whatever is ready to
+                    pick.
+                  type: text
+                  style: ''
+                  detail: 0
+                  format: 0
+                  version: 1
+              direction: ltr
+          direction: ltr
+    title:
+      type: text
+      value: The cafe has a new spring menu
+    summary:
+      type: text
+      value: Most of the vegetables come from the kitchen garden, 50 metres away.
+    category:
+      type: select
+      value: visit
+    publishDate:
+      type: date
+      value: '2026-12-28'

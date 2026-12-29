@@ -1,0 +1,29 @@
+composition:
+  _name: Volunteers plant 600 trees in one weekend
+  _id: 4194aa5d-9d0a-48ae-af9a-7209a52cd298
+  _slug: volunteers-plant-600-trees
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: 50db7d7b-5954-41ba-ad47-4c9543ca8f1e
+created: '2026-12-28T23:33:46.19379+00:00'
+modified: '2026-12-28T23:34:19.359355+00:00'
+pattern: false

@@ -1,0 +1,29 @@
+composition:
+  _name: A rare lily flowers for the first time here
+  _id: fcd07ca6-3214-4370-a818-56d943c90276
+  _slug: rare-lily-flowers
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: fa476039-ea5e-4ed5-a416-b1bb5dbf60c9
+created: '2026-12-28T23:33:46.165377+00:00'
+modified: '2026-12-28T23:34:19.397787+00:00'
+pattern: false

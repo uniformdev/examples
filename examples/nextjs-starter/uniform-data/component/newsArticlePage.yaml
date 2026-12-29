@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
+$schema: >-
+  https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
+id: newsArticlePage
+name: News Article Page
+icon: screen
+parameters:
+  - id: title
+    name: Title
+    type: text
+  - id: summary
+    name: Summary
+    type: text
+    typeConfig: {}
+  - id: category
+    name: Category
+    type: text
+  - id: publishDate
+    name: Publish Date
+    type: text
+  - id: body
+    name: Body
+    type: richText
+    typeConfig:
+      elements:
+        builtIn:
+          - h1
+          - h2
+          - h3
+          - h4
+          - h5
+          - h6
+          - unorderedList
+          - orderedList
+          - link
+          - quote
+          - code
+          - table
+          - asset
+          - variable
+      required: false
+      formatting:
+        builtIn:
+          - bold
+          - italic
+          - underline
+          - strikethrough
+          - code
+          - superscript
+          - subscript
+      elementsConfig:
+        asset:
+          allowedTypes:
+            - image
+description: Page for one news article, connected to a News Article entry.
+useTeamPermissions: true
+slots: []
+titleParameter: title
+canBeComposition: true
+created: '2026-12-28T23:33:04.670705+00:00'
+updated: '2026-12-28T23:33:04.670705+00:00'

@@ -1,0 +1,46 @@
+created: '2026-12-28T23:33:43.563791+00:00'
+modified: '2026-12-28T23:34:27.665569+00:00'
+pattern: false
+entry:
+  _id: 8cdbf804-bf6a-482d-a2f3-2d9231f9ba2c
+  _name: The orchid show returns for its tenth year
+  _slug: orchid-show-returns
+  type: newsArticle
+  fields:
+    body:
+      type: richText
+      value:
+        root:
+          type: root
+          format: ''
+          indent: 0
+          version: 1
+          children:
+            - type: paragraph
+              format: ''
+              indent: 0
+              version: 1
+              children:
+                - mode: normal
+                  text: >-
+                    The show runs for three weeks. Growers are there every
+                    Saturday to answer questions.
+                  type: text
+                  style: ''
+                  detail: 0
+                  format: 0
+                  version: 1
+              direction: ltr
+          direction: ltr
+    title:
+      type: text
+      value: The orchid show returns with 350 varieties
+    summary:
+      type: text
+      value: 'UPDATED DRAFT: the show is now in two houses, with 350 varieties.'
+    category:
+      type: select
+      value: plants
+    publishDate:
+      type: date
+      value: '2026-11-26'

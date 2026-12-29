@@ -1,0 +1,29 @@
+composition:
+  _name: A new family trail starts at the west gate
+  _id: eca42b7d-380d-4e7b-a8a6-31e99fc23953
+  _slug: new-family-trail
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: ef5ac04a-44cc-4a04-a65e-9a9726214fb5
+created: '2026-12-28T23:33:46.204282+00:00'
+modified: '2026-12-28T23:34:20.124384+00:00'
+pattern: false

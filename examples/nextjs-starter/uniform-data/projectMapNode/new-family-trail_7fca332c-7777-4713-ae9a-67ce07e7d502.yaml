@@ -1,0 +1,9 @@
+id: 7fca332c-7777-4713-ae9a-67ce07e7d502
+name: A new family trail starts at the west gate
+order: 10
+path: /news/new-family-trail
+type: composition
+pathSegment: new-family-trail
+data: {}
+compositionId: eca42b7d-380d-4e7b-a8a6-31e99fc23953
+projectMapId: 8a35c419-5150-4f76-aa21-7e4976c9dfcb

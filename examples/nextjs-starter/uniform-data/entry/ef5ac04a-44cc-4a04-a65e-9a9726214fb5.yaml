@@ -1,0 +1,61 @@
+created: '2026-12-28T23:33:43.355379+00:00'
+modified: '2026-12-28T23:34:16.85374+00:00'
+pattern: false
+entry:
+  _id: ef5ac04a-44cc-4a04-a65e-9a9726214fb5
+  _name: A new family trail starts at the west gate
+  _slug: new-family-trail
+  type: newsArticle
+  fields:
+    body:
+      type: richText
+      value:
+        root:
+          type: root
+          format: ''
+          indent: 0
+          version: 1
+          children:
+            - type: paragraph
+              format: ''
+              indent: 0
+              version: 1
+              children:
+                - mode: normal
+                  text: >-
+                    Each stop has a small task: count the rings, find the frog,
+                    listen for the stream.
+                  type: text
+                  style: ''
+                  detail: 0
+                  format: 0
+                  version: 1
+              direction: ltr
+            - type: paragraph
+              format: ''
+              indent: 0
+              version: 1
+              children:
+                - mode: normal
+                  text: Maps are free at the west gate and the cafe.
+                  type: text
+                  style: ''
+                  detail: 0
+                  format: 0
+                  version: 1
+              direction: ltr
+          direction: ltr
+    title:
+      type: text
+      value: A new family trail starts at the west gate
+    summary:
+      type: text
+      value: >-
+        Ten wooden stops, one map and no wrong turns. The trail takes about 40
+        minutes.
+    category:
+      type: select
+      value: visit
+    publishDate:
+      type: date
+      value: '2026-12-14'

@@ -1,0 +1,9 @@
+id: 7eda9e5f-69bd-4e9a-a411-c2074d90a790
+name: The cafe has a new spring menu
+order: 70
+path: /news/cafe-spring-menu
+type: composition
+pathSegment: cafe-spring-menu
+data: {}
+compositionId: a4d3d85c-6974-4e3b-a4fb-6559d59cb1a9
+projectMapId: 8a35c419-5150-4f76-aa21-7e4976c9dfcb

@@ -1,0 +1,29 @@
+composition:
+  _name: The cafe has a new spring menu
+  _id: a4d3d85c-6974-4e3b-a4fb-6559d59cb1a9
+  _slug: cafe-spring-menu
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: 12fdb80e-0372-43ec-a058-5b654c703609
+created: '2026-12-28T23:33:48.85291+00:00'
+modified: '2026-12-28T23:34:19.382085+00:00'
+pattern: false

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
+$schema: >-
+  https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
+id: newsLandingPage
+name: News Landing Page
+icon: screen
+parameters:
+  - id: title
+    name: Title
+    type: text
+  - id: intro
+    name: Intro
+    type: text
+description: Lists the news articles below this page in the project map.
+useTeamPermissions: true
+slots: []
+titleParameter: title
+canBeComposition: true
+created: '2026-12-28T23:33:06.512063+00:00'
+updated: '2026-12-28T23:33:06.512063+00:00'

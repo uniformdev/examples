@@ -1,0 +1,29 @@
+composition:
+  _name: The garden stays open late for a night of lights
+  _id: a63773a3-7857-476f-ad2a-5b13863578d6
+  _slug: night-garden-lights
+  type: newsArticlePage
+  parameters:
+    body:
+      type: richText
+      value: ${#jptr:/article/entry/fields/body/value}
+    title:
+      type: text
+      value: ${#jptr:/article/entry/fields/title/value}
+    summary:
+      type: text
+      value: ${#jptr:/article/entry/fields/summary/value}
+    category:
+      type: text
+      value: ${#jptr:/article/entry/fields/category/value}
+    publishDate:
+      type: text
+      value: ${#jptr:/article/entry/fields/publishDate/value}
+  _dataResources:
+    article:
+      type: newsArticle
+      variables:
+        entryId: ccb243ab-d628-4668-a291-fe2733b5d784
+created: '2026-12-28T23:33:47.155831+00:00'
+modified: '2026-12-28T23:34:19.494884+00:00'
+pattern: false

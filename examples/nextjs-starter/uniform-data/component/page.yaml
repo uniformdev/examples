@@ -1,5 +1,6 @@
-# yaml-language-server: $schema=<https://uniform.app/schemas/json-schema/component-definition/v1.json>
-$schema: https://uniform.app/schemas/json-schema/component-definition/v1.json
+# yaml-language-server: $schema=https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
+$schema: >-
+  https://canary-pr-15781.pr.uniform.app/schemas/json-schema/component-definition/v1.json
 id: page
 name: Page
 icon: file-document
@@ -7,7 +8,6 @@ parameters:
   - id: metaTitle
     name: Meta Title
     type: text
-    helpText: ''
     typeConfig:
       required: false
     localizable: true
@@ -27,5 +27,5 @@ slugSettings:
   regularExpression: ''
   regularExpressionMessage: ''
 canBeComposition: true
-created: '2023-02-16T15:35:54.842144+00:00'
-updated: '2024-02-02T20:07:45.857304+00:00'
+created: '2026-12-28T23:24:04.364771+00:00'
+updated: '2026-12-28T23:28:34.373513+00:00'
